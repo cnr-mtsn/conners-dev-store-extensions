@@ -1,0 +1,16 @@
+query RunInput {
+	cart {
+		isCompanyAddress: attribute(key: "_is_company_address") {
+			value
+		}
+		deliveryGroups {
+			selectedDeliveryOption {
+				handle
+				title
+			}
+			deliveryAddress {
+				company
+			}
+		}
+	}
+}
