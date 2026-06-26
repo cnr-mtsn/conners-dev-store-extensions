@@ -3,7 +3,8 @@
 
 # The version of APIs your extension will receive. Learn more:
 # https://shopify.dev/docs/api/usage/versioning
-api_version = "2025-04"
+api_version = "2026-01"
+uid = "dfea19c5-93c1-6d53-fcbc-21a86eb6e38b913e18e6"
 
 [[extensions]]
 name = "PO File Manager"

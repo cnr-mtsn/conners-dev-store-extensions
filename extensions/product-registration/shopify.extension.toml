@@ -3,7 +3,8 @@
 
 # The version of APIs your extension will receive. Learn more:
 # https://shopify.dev/docs/api/usage/versioning
-api_version = "2025-01"
+api_version = "2026-01"
+uid = "832236ab-0e9a-5469-dee3-5a61605ec6371568c602"
 
 [[extensions]]
 name = "Product Registration"

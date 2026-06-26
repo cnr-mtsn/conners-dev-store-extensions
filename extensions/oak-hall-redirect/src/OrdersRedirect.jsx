@@ -1,31 +1,14 @@
-import {
-  BlockStack,
-  reactExtension,
-  TextBlock,
-  Banner,
-  useApi,
-  Link,
-  Button,
-  Page,
-  Text,
-  Progress,
-  View,
-  Heading,
-  Image,
-  InlineStack,
-  BlockSpacer,
-  useAppMetafields,
-  useMetafield,
-  useSettings
-} from "@shopify/ui-extensions-react/customer-account";
-import { useEffect, useState } from "react"
+import '@shopify/ui-extensions/preact';
+import { render } from 'preact';
+import { useState, useEffect } from 'preact/hooks';
+import { useApi, useAppMetafields, useMetafield, useSettings } from '@shopify/ui-extensions/customer-account/preact';
+
 import { GET_CUSTOMER_QUERY, GET_PAGE_QUERY } from "./utils/queries"
 import { customerAccountApiRequest, storefrontApiRequest } from "./utils/data"
 
-export default reactExtension(
-  "customer-account.order-index.block.render",
-  () => <SchoolLink />
-);
+export default async () => {
+  render(<SchoolLink />, document.body);
+};
 
 function SchoolLink() {
   const [customer, setCustomer] = useState(null)
@@ -79,57 +62,54 @@ function SchoolLink() {
   }, [])
 
   const AutoRedirect = () => (
-    <View>
-      <Progress />
-      <Text>Redirecting you to your school's unique URL</Text>
-      <Text>If you are not redirected, please visit <Link to={customer?.schoolPage?.onlineStoreUrl} external={true}>{customer?.schoolPage?.onlineStoreUrl}</Link></Text>
-    </View>
+    <s-box>
+      <s-progress />
+      <s-text>Redirecting you to your school's unique URL</s-text>
+      <s-text>If you are not redirected, please visit <s-link href={customer?.schoolPage?.onlineStoreUrl} target={true}>{customer?.schoolPage?.onlineStoreUrl}</s-link></s-text>
+    </s-box>
   )
   const ManualRedirect = () => (
-    <View>
-      <Heading>Welcome, {customer?.displayName ?? "No name found"}!</Heading>
-      <BlockSpacer />
-      <TextBlock>
-        <BlockStack spacing="none">
-          <Text>
+    <s-box>
+      <s-heading>Welcome, {customer?.displayName ?? "No name found"}!</s-heading>
+      <s-box />
+      <s-paragraph>
+        <s-stack gap="none" direction="block">
+          <s-text>
             Please visit the link below to start your graduation regalia order.
-          </Text>
-          <Link to={customer?.schoolPage?.onlineStoreUrl} external={true}>
+          </s-text>
+          <s-link href={customer?.schoolPage?.onlineStoreUrl} target={true}>
             Start Order
-          </Link>
-        </BlockStack>
-      </TextBlock>
-    </View>
+          </s-link>
+        </s-stack>
+      </s-paragraph>
+    </s-box>
   )
   const NoSchool = () => (
-    <View>
-      <Heading>Welcome, {customer?.displayName ?? "No name found"}!</Heading>
-      <BlockSpacer />
-      <TextBlock>
-        <BlockStack spacing="none">
-          <Text>
+    <s-box>
+      <s-heading>Welcome, {customer?.displayName ?? "No name found"}!</s-heading>
+      <s-box />
+      <s-paragraph>
+        <s-stack gap="none" direction="block">
+          <s-text>
             We could not find a school associated with your account. Please contact support for assistance.
-          </Text>
-        </BlockStack>
-      </TextBlock>
-    </View>
+          </s-text>
+        </s-stack>
+      </s-paragraph>
+    </s-box>
   )
   if(!customer) return null
   console.log("Customer: ", customer)
   return (
-    <Page>
-      <View inlineAlignment="center">
-        <View border="base" padding="loose" maxInlineSize={1000} inlineAlignment="center">
-          <InlineStack 
-            maxInlineSize={400}
-            inlineAlignment="center"
-          >
-            <Image fit="contain" cornerRadius="base"  source={customer?.schoolPage?.school?.Logo} />
-          </InlineStack>
-          <BlockSpacer />
+    <s-page>
+      <s-box justifyContent="center">
+        <s-box border="base" padding="large" maxInlineSize={1000} justifyContent="center">
+          <s-stack maxInlineSize={400} justifyContent="center" direction="inline">
+            <s-image fit="contain" borderRadius="base" src={customer?.schoolPage?.school?.Logo} />
+          </s-stack>
+          <s-box />
           {customer?.schoolPage ? method === "automatic" ? <AutoRedirect /> : <ManualRedirect /> : <NoSchool />}
-        </View>
-      </View>
-    </Page>
+        </s-box>
+      </s-box>
+    </s-page>
   );
 }

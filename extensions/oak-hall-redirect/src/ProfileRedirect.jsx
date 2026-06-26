@@ -1,21 +1,12 @@
-import {
-  BlockStack,
-  reactExtension,
-  TextBlock,
-  Banner,
-  useApi,
-  Link,
-  Button,
-  Page,
-  Text,
-  Progress
-} from "@shopify/ui-extensions-react/customer-account";
-import { useEffect, useState } from "react"
+import '@shopify/ui-extensions/preact';
+import { render } from 'preact';
+import { useState, useEffect } from 'preact/hooks';
+import { useApi } from '@shopify/ui-extensions/customer-account/preact';
 
-export default reactExtension(
-  "customer-account.page.render",
-  () => <SchoolLink />
-);
+
+export default async () => {
+  render(<SchoolLink />, document.body);
+};
 
 function SchoolLink() {
   const [customer, setCustomer] = useState(null)
@@ -91,10 +82,10 @@ function SchoolLink() {
 
   }
   return (
-    <Page title="Start your Order">
-      <Progress {...progressProps} />
-      <Text>Redirecting you to your school's unique URL</Text>
-      <Text>If you are not redirected, please visit <Link to={customer?.schoolUrl?.value} external={true}>{customer?.schoolUrl?.value}</Link></Text>
-    </Page>
+    <s-page title="Start your Order">
+      <s-progress {...progressProps} />
+      <s-text>Redirecting you to your school's unique URL</s-text>
+      <s-text>If you are not redirected, please visit <s-link href={customer?.schoolUrl?.value} target={true}>{customer?.schoolUrl?.value}</s-link></s-text>
+    </s-page>
   );
 }

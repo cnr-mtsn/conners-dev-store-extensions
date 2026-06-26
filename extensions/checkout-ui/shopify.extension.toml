@@ -3,7 +3,8 @@
 
 # The version of APIs your extension will receive. Learn more:
 # https://shopify.dev/docs/api/usage/versioning
-api_version = "2025-01"
+api_version = "2026-01"
+uid = "fddfc370-27c7-c30f-4ee0-a927194e2accadefd40c"
 
 [[extensions]]
 name = "Checkout UI"

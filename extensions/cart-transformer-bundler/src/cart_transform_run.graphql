@@ -1,0 +1,22 @@
+query CartTransformRunInput {
+  cart {
+    lines {
+      id
+      quantity
+      # The grouping key: every line sharing this value bundles together.
+      bundleId: attribute(key: "_bundle_id") {
+        value
+      }
+      # Marks the one line in the group whose variant represents the bundle.
+      bundleParent: attribute(key: "_bundle_parent") {
+        value
+      }
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+        }
+      }
+    }
+  }
+}

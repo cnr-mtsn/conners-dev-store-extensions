@@ -1,6 +1,7 @@
-import { ResourceItem, View } from "@shopify/ui-extensions-react/customer-account";
+import '@shopify/ui-extensions/preact';
+import { render } from 'preact';
+
 import { UploadContext } from "../context/uploaderContext.jsx";
-import { useContext } from "react"
 import ImagePreview from "./ImagePreview.jsx"
 import FilePreview from "./FilePreview.jsx"
 
@@ -11,8 +12,8 @@ export default function UploadPreview() {
     const isImage = stagedFile?.type?.includes('image')
 
     return (
-        <View inlineAlignment="center" blockAlignment="center">
-            {isImage ? <ImagePreview url={stagedFile.previewUrl} /> : <FilePreview file={stagedFile.name} />}
-        </View>
+        <s-box justifyContent="center" alignContent="center">
+            {isImage ? <s-image Preview url={stagedFile.previewUrl} /> : <FilePreview file={stagedFile.name} />}
+        </s-box>
     );
 }

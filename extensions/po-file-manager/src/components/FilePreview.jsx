@@ -1,9 +1,11 @@
-import { Text } from "@shopify/ui-extensions-react/customer-account";
+import '@shopify/ui-extensions/preact';
+import { render } from 'preact';
+
 
 
 export default function FilePreview({ name }) {
 
     return (
-        <Text>{name}</Text>
+        <s-text>{name}</s-text>
     );
 }

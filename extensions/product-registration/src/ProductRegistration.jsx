@@ -1,29 +1,15 @@
-import {
-  BlockStack,
-  reactExtension,
-  TextBlock,
-  Banner,
-  useApi,
-  Text,
-  View,
-  DropZone,
-  Heading,
-  TextField,
-  Select,
-  DatePicker,
-  Checkbox,
-  useAppMetafields
-} from "@shopify/ui-extensions-react/customer-account";
+import '@shopify/ui-extensions/preact';
+import { render } from 'preact';
+import { useState, useEffect } from 'preact/hooks';
+import { useApi, useAppMetafields } from '@shopify/ui-extensions/customer-account/preact';
+
 import { formFields, getCustomer } from "./utils"
-import { useEffect } from "react"
-import { useState } from "react"
 import RegistrationForm from "./RegistrationForm.jsx"
 import { getMetafields } from "./utils.js"
 
-export default reactExtension(
-  "customer-account.profile.block.render",
-  () => <ProductRegistration />
-);
+export default async () => {
+  render(<ProductRegistration />, document.body);
+};
 
 function ProductRegistration() {
   const { i18n } = useApi();
@@ -34,11 +20,11 @@ function ProductRegistration() {
 
 
   return (
-    <View padding="loose" border="base" cornerRadius="base" spacing="base">
-      <BlockStack spacing="base">
-        <Heading size="large">Product Registration</Heading>
+    <s-box padding="large" border="base" borderRadius="base" gap="base">
+      <s-stack gap="base" direction="block">
+        <s-heading size="large">Product Registration</s-heading>
         <RegistrationForm />
-      </BlockStack>
-    </View>
+      </s-stack>
+    </s-box>
   );
 }

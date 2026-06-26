@@ -1,6 +1,7 @@
-import { Button, InlineLayout, BlockStack, View } from "@shopify/ui-extensions-react/customer-account";
+import '@shopify/ui-extensions/preact';
+import { render } from 'preact';
+
 import { UploadContext } from "../context/uploaderContext.jsx";
-import { useContext } from "react"
 import ImagePreview from "./ImagePreview.jsx"
 import FilePreview from "./FilePreview.jsx"
 
@@ -24,12 +25,12 @@ export default function FileView() {
 
     console.log("PO File: ", poFile, "isImage: ", isImage)
     return (
-        <BlockStack spacing="base" maxInlineSize={300}>
-            {isImage ? <ImagePreview url={poFile.previewUrl}/> : <FilePreview name={poFile.name} />}
-            <InlineLayout spacing="base">
-                <Button onPress={reset}>Change</Button>
-                <Button appearance="critical" onPress={remove}>Remove</Button>
-            </InlineLayout>
-        </BlockStack>
+        <s-stack gap="base" maxInlineSize={300} direction="block">
+            {isImage ? <s-image Preview url={poFile.previewUrl} /> : <FilePreview name={poFile.name} />}
+            <s-grid gap="base">
+                <s-button onClick={reset}>Change</s-button>
+                <s-button variant="critical" onClick={remove}>Remove</s-button>
+            </s-grid>
+        </s-stack>
     );
 }

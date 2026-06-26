@@ -1,27 +1,19 @@
-import {
-  BlockStack,
-  Image,
-  Modal,
-  Pressable,
-  View,
-  ResourceItem
-} from "@shopify/ui-extensions-react/customer-account";
+import '@shopify/ui-extensions/preact';
+import { render } from 'preact';
+
 
 
 export default function ImagePreview({ url }) {
     return (
-      <Pressable 
-      border="none"
-        overlay={
-          <Modal title="Preview" padding="large" size="large">
+      <s-clickable border="none" overlay={ <s-modal title="Preview" padding="large" size="large">
             <ResourceItem>
-              <Image source={url} fit="contain" />
+              <s-image src={url} fit="contain" />
             </ResourceItem>
-          </Modal>
+          </s-modal>
         }>
-        <View>
-          <Image source={url} />
-        </View>
-      </Pressable>
+        <s-box>
+          <s-image src={url} />
+        </s-box>
+      </s-clickable>
     );
 }

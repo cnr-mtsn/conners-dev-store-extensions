@@ -3,7 +3,8 @@
 
 # The version of APIs your extension will receive. Learn more:
 # https://shopify.dev/docs/api/usage/versioning
-api_version = "2025-04"
+api_version = "2026-01"
+uid = "5231855f-7e7a-c852-85d7-a49e95f083ff894b967e"
 
 [[extensions]]
 name = "Extension Placement Test"

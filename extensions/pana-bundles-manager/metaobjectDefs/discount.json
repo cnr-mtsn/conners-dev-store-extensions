@@ -1,0 +1,23 @@
+{
+    "metaobjectDefinition": {
+        "id": "gid://shopify/MetaobjectDefinition/24394826021",
+        "name": "Discount",
+        "fieldDefinitions": [
+            {
+                "name": "Type",
+                "key": "type",
+                "validations": [
+                    {
+                        "name": "choices",
+                        "value": "[\"Percentage\",\"Fixed Amount\"]"
+                    }
+                ]
+            },
+            {
+                "name": "Amount",
+                "key": "amount",
+                "validations": []
+            }
+        ]
+    }
+}

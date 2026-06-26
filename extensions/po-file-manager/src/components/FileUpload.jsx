@@ -1,14 +1,8 @@
-import {
-    Text,
-    Button,
-    DropZone,
-    useOrder,
-    InlineStack,
-    BlockStack,
-    Progress,
-} from "@shopify/ui-extensions-react/customer-account";
+import '@shopify/ui-extensions/preact';
+import { render } from 'preact';
+import { useOrder } from '@shopify/ui-extensions/customer-account/preact';
+
 import { UploadContext } from "../context/uploaderContext.jsx";
-import { useContext } from "react"
 import UploadPreview from "./UploadPreview.jsx"
 
 
@@ -41,30 +35,24 @@ export default function FileUpload() {
     console.log("Uploaded File: ", uploadedFile)
   };
   return (
-    <BlockStack inlineAlignment="center" blockAlignment="center" padding="base" spacing="base" background="subdued" border="dashed" cornerRadius="base">
-        {!stagedFile && <Text>{uploading ? "Uploading..." : "Drag and drop your file here."}</Text>}
+    <s-stack justifyContent="center" alignContent="center" padding="base" gap="base" background="subdued" border="dashed" borderRadius="base" direction="block">
+        {!stagedFile && <s-text>{uploading ? "Uploading..." : "Drag and drop your file here."}</s-text>}
         {dropzoneOpen && !stagedFile && 
-            <DropZone
-                onInput={handleFileUpload}
-                multiple={false}
-                disabled={uploading}
-            />
+            <s-drop-zone onInput={handleFileUpload} multiple={false} disabled={uploading} />
          }
         {dropzoneOpen && stagedFile && <UploadPreview />}
-        {dropzoneOpen && uploading && <Progress tone="auto"/>}
-        {!dropzoneOpen && <Button 
-            appearance="critical" 
-            onPress={() => openDropzone()} 
+        {dropzoneOpen && uploading && <s-progress tone="auto" />}
+        {!dropzoneOpen && <s-button variant="critical" onClick={() => openDropzone()} 
             kind="secondary"
         >
             Select Files
-        </Button>}
+        </s-button>}
         {stagedFile && (
-            <InlineStack spacing="base">
-                <Button onPress={saveFile} disabled={loading}>Save</Button>
-                <Button onPress={reset} disabled={loading}>Clear</Button>
-            </InlineStack>
+            <s-stack gap="base" direction="inline">
+                <s-button onClick={saveFile} disabled={loading}>Save</s-button>
+                <s-button onClick={reset} disabled={loading}>Clear</s-button>
+            </s-stack>
         )}
-    </BlockStack>
+    </s-stack>
   );
 }

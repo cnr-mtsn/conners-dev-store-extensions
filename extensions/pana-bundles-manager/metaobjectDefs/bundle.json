@@ -1,0 +1,53 @@
+{
+    "metaobjectDefinition": {
+        "id": "gid://shopify/MetaobjectDefinition/24394858789",
+        "name": "Bundle",
+        "fieldDefinitions": [
+            {
+                "name": "Title",
+                "key": "title",
+                "validations": []
+            },
+            {
+                "name": "Description",
+                "key": "description",
+                "validations": []
+            },
+            {
+                "name": "Button Text",
+                "key": "button_text",
+                "validations": []
+            },
+            {
+                "name": "Discount Method",
+                "key": "discount_method",
+                "validations": [
+                    {
+                        "name": "choices",
+                        "value": "[\"Whole Bundle\",\"Per Item\"]"
+                    }
+                ]
+            },
+            {
+                "name": "Bundle Discount",
+                "key": "discount",
+                "validations": [
+                    {
+                        "name": "metaobject_definition_id",
+                        "value": "gid://shopify/MetaobjectDefinition/24394826021"
+                    }
+                ]
+            },
+            {
+                "name": "Items",
+                "key": "items",
+                "validations": [
+                    {
+                        "name": "metaobject_definition_id",
+                        "value": "gid://shopify/MetaobjectDefinition/25179128101"
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,22 +1,21 @@
-import {
-	reactExtension,
-	Banner,
-	View,
-	BlockSpacer,
-} from "@shopify/ui-extensions-react/checkout"
+import '@shopify/ui-extensions/preact';
+import { render } from 'preact';
+
 
 // 1. Choose an extension target
-export default reactExtension("purchase.checkout.block.render", () => (
+export default async () => {
+  render(
 	<Extension />
-))
+, document.body);
+};
 
 function Extension() {
 	return null
 	return (
-		<View>
-			<BlockSpacer />
-			<BlockSpacer />
-			<Banner status="success">This extension is rendering in a Draft Order's checkout</Banner>
-		</View>
+		<s-box>
+			<s-box />
+			<s-box />
+			<s-banner tone="success">This extension is rendering in a Draft Order's checkout</s-banner>
+		</s-box>
 	)
 }

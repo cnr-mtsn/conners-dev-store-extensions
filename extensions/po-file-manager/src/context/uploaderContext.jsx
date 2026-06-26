@@ -1,6 +1,9 @@
-import { createContext, useEffect, useState } from 'react';
+import '@shopify/ui-extensions/preact';
+import { render } from 'preact';
+import { useState, useEffect } from 'preact/hooks';
+import { useApi, useAppMetafields, useOrder } from '@shopify/ui-extensions/customer-account/preact';
+
 import { getFileById, saveFileToOrder, uploadFileToStore } from '../utils/operations';
-import { useApi, useAppMetafields, useOrder } from '@shopify/ui-extensions-react/customer-account'
 
 // Create the context object
 const UploadContext = createContext();

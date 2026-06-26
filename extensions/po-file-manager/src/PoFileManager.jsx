@@ -1,14 +1,13 @@
-import {
-  useApi,
-  reactExtension,
-} from "@shopify/ui-extensions-react/customer-account";
+import '@shopify/ui-extensions/preact';
+import { render } from 'preact';
+import { useApi } from '@shopify/ui-extensions/customer-account/preact';
+
 import { UploadProvider } from "./context/uploaderContext.jsx"
 import App from "./components/App.jsx"
 
-export default reactExtension(
-  "customer-account.order-status.block.render",
-  () => <PoFileManager />
-);
+export default async () => {
+  render(<PoFileManager />, document.body);
+};
 
 function PoFileManager() {
   const { i18n } = useApi();

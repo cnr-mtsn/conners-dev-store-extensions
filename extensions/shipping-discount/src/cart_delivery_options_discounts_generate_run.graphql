@@ -1,4 +1,4 @@
-query RunInput {
+query CartDeliveryOptionsDiscountsGenerateRunInput {
 	cart {
 		isCompanyAddress: attribute(key: "_is_company_address") {
 			value

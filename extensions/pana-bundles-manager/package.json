@@ -1,0 +1,14 @@
+{
+  "name": "app-home",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test src/lib/bundle.test.js"
+  },
+  "dependencies": {
+    "preact": "^10.10.x",
+    "@shopify/ui-extensions": "rc"
+  }
+}

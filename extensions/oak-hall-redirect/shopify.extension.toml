@@ -3,7 +3,8 @@
 
 # The version of APIs your extension will receive. Learn more:
 # https://shopify.dev/docs/api/usage/versioning
-api_version = "2025-04"
+api_version = "2026-01"
+uid = "c197e00a-f6cd-2ef9-d450-df203f3858cecb20e10b"
 
 [[extensions]]
 name = "Oak Hall Redirect"

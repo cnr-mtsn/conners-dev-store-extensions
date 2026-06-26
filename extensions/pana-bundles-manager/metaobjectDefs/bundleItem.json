@@ -1,0 +1,33 @@
+{
+    "metaobjectDefinition": {
+        "id": "gid://shopify/MetaobjectDefinition/25179128101",
+        "name": "Bundle Item",
+        "fieldDefinitions": [
+            {
+                "name": "Variant",
+                "key": "variant",
+                "validations": []
+            },
+            {
+                "name": "Role",
+                "key": "role",
+                "validations": [
+                    {
+                        "name": "choices",
+                        "value": "[\"Parent\",\"Child\"]"
+                    }
+                ]
+            },
+            {
+                "name": "Discount",
+                "key": "discount",
+                "validations": [
+                    {
+                        "name": "metaobject_definition_id",
+                        "value": "gid://shopify/MetaobjectDefinition/24394826021"
+                    }
+                ]
+            }
+        ]
+    }
+}

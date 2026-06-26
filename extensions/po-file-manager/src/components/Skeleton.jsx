@@ -1,22 +1,8 @@
-import {
-  BlockStack,
-  reactExtension,
-  TextBlock,
-  Text,
-  Banner,
-  useApi,
-  useAppMetafields,
-  Button,
-  DropZone,
-  useOrder,
-  Heading,
-  View,
-  Spinner,
-  SkeletonText,
-  SkeletonImage
-} from "@shopify/ui-extensions-react/customer-account";
+import '@shopify/ui-extensions/preact';
+import { render } from 'preact';
+import { useApi, useAppMetafields, useOrder } from '@shopify/ui-extensions/customer-account/preact';
+
 import { UploadContext } from "../context/uploaderContext.jsx";
-import { useContext } from "react"
 import FileUpload from "./FileUpload.jsx"
 import FileView from "./FileView.jsx"
 
@@ -36,11 +22,11 @@ export default function Skeleton() {
     } = useContext(UploadContext)
     
     return (
-        <View maxInlineSize={400} background="base" cornerRadius="base" padding="base">
-            <BlockStack spacing="tight">
-                <SkeletonText size="large" />
+        <s-box maxInlineSize={400} background="base" borderRadius="base" padding="base">
+            <s-stack gap="small" direction="block">
+                <s-skeleton-paragraph size="large" />
                 <SkeletonImage blockSize={400} inlineSize="fill" />
-            </BlockStack>
-        </View>
+            </s-stack>
+        </s-box>
     );
 }

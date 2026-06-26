@@ -8,14 +8,17 @@ embedded = true
 
 [build]
 dev_store_url = "conners-dev-store.myshopify.com"
-include_config_on_deploy = true
 
 [webhooks]
 api_version = "2025-01"
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "customer_read_customers,customer_write_customers,read_discounts,unauthenticated_read_content,write_discounts"
+scopes = "customer_read_customers,customer_write_customers,read_discounts,unauthenticated_read_content,write_discounts,read_metaobjects,write_metaobjects,read_products,write_products"
+
+[access.admin]
+embedded_app_direct_api_access = true
+direct_api_mode = "online"
 
 [auth]
 redirect_urls = [ "https://shopify.dev/apps/default-app-home/api/auth" ]
